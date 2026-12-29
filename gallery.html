@@ -1,15 +1,495 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Gallery | Manthatisi Accommodation & Events</title>
 
-  <meta name="description" content="Manthatisi Self-Catering Units and Manthatisi Guesthouse offer professional hospitality services and present the 4th edition of Lovers & Friends." />
+  <meta name="description" content="Explore the Manthatisi gallery featuring accommodation, guesthouse spaces, hospitality and special events in Lesotho.">
+
+  <meta name="theme-color" content="#F5F0E7">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Existing website styles -->
   <link rel="stylesheet" href="css/style.css">
 
+  <style>
+    :root {
+      --gallery-cream: #F5F0E7;
+      --gallery-beige: #E8DFD0;
+      --gallery-gold: #B58B4B;
+      --gallery-dark: #302820;
+      --gallery-muted: #74695D;
+      --gallery-white: #FFFFFF;
+    }
+
+    body {
+      background: var(--gallery-cream);
+      color: var(--gallery-dark);
+      overflow-x: hidden;
+    }
+
+    /* GALLERY INTRO */
+
+    .gallery-intro {
+      background: var(--gallery-cream);
+      padding: 75px 20px 45px;
+      text-align: center;
+    }
+
+    .gallery-eyebrow {
+      color: var(--gallery-gold);
+      font-size: .76rem;
+      letter-spacing: 4px;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    .gallery-intro h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 700;
+      margin-bottom: 17px;
+    }
+
+    .gallery-intro p {
+      max-width: 650px;
+      margin: auto;
+      color: var(--gallery-muted);
+      line-height: 1.8;
+    }
+
+    /* GALLERY MAIN */
+
+    .gallery-main {
+      padding: 30px 0 90px;
+    }
+
+    /* FILTERS */
+
+    .gallery-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 35px;
+    }
+
+    .gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .gallery-filter {
+      border: 1px solid #d8cbb8;
+      background: transparent;
+      color: var(--gallery-dark);
+      padding: 9px 17px;
+      border-radius: 30px;
+      font-size: .88rem;
+      transition: .25s ease;
+    }
+
+    .gallery-filter:hover,
+    .gallery-filter.active {
+      background: var(--gallery-dark);
+      border-color: var(--gallery-dark);
+      color: white;
+    }
+
+    /* SEARCH */
+
+    .gallery-search {
+      position: relative;
+      width: 100%;
+      max-width: 270px;
+    }
+
+    .gallery-search i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gallery-muted);
+    }
+
+    .gallery-search input {
+      width: 100%;
+      border: 1px solid #d8cbb8;
+      border-radius: 30px;
+      background: white;
+      padding: 11px 15px 11px 40px;
+      outline: none;
+      color: var(--gallery-dark);
+    }
+
+    .gallery-search input:focus {
+      border-color: var(--gallery-gold);
+      box-shadow: 0 0 0 3px rgba(181,139,75,.12);
+    }
+
+    /* GALLERY GRID */
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+    }
+
+    .gallery-card {
+      position: relative;
+      background: white;
+      border-radius: 9px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(48,40,32,.06);
+      animation: galleryFade .45s ease both;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px rgba(48,40,32,.14);
+    }
+
+    .gallery-image-wrap {
+      position: relative;
+      height: 275px;
+      overflow: hidden;
+      background: var(--gallery-beige);
+    }
+
+    .gallery-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .55s ease;
+    }
+
+    .gallery-card:hover .gallery-image-wrap img {
+      transform: scale(1.07);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(48,40,32,.30);
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+
+    .gallery-card:hover .gallery-overlay,
+    .gallery-card:focus-within .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-overlay span {
+      color: white;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 50%;
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .gallery-card-info {
+      padding: 19px 20px;
+    }
+
+    .gallery-card-info h3 {
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .gallery-card-info p {
+      color: var(--gallery-muted);
+      font-size: .87rem;
+      margin: 0;
+    }
+
+    .gallery-category {
+      display: inline-block;
+      color: var(--gallery-gold);
+      font-size: .68rem;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    /* EMPTY SEARCH RESULT */
+
+    .gallery-empty {
+      text-align: center;
+      padding: 65px 20px;
+      background: white;
+      border-radius: 10px;
+      color: var(--gallery-muted);
+    }
+
+    .gallery-empty i {
+      font-size: 2.5rem;
+      color: var(--gallery-gold);
+      display: block;
+      margin-bottom: 15px;
+    }
+
+    /* PAGINATION */
+
+    .gallery-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 50px;
+    }
+
+    .gallery-page-btn {
+      min-width: 42px;
+      height: 42px;
+      padding: 0 13px;
+      border-radius: 5px;
+      border: 1px solid #d8cbb8;
+      background: white;
+      color: var(--gallery-dark);
+      transition: .25s ease;
+    }
+
+    .gallery-page-btn:hover:not(:disabled),
+    .gallery-page-btn.active {
+      background: var(--gallery-dark);
+      color: white;
+      border-color: var(--gallery-dark);
+    }
+
+    .gallery-page-btn:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .gallery-count {
+      text-align: center;
+      color: var(--gallery-muted);
+      font-size: .85rem;
+      margin-top: 17px;
+    }
+
+    /* LIGHTBOX */
+
+    .gallery-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(20,17,14,.96);
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 65px 75px;
+    }
+
+    .gallery-lightbox.show {
+      display: flex;
+      animation: galleryFade .25s ease;
+    }
+
+    .lightbox-content {
+      max-width: 100%;
+      max-height: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-image-container {
+      overflow: hidden;
+      max-width: 100%;
+      max-height: calc(100vh - 160px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox-image {
+      max-width: 100%;
+      max-height: calc(100vh - 160px);
+      object-fit: contain;
+      transform: scale(1);
+      transition: transform .2s ease;
+      transform-origin: center;
+      cursor: zoom-in;
+      user-select: none;
+    }
+
+    .lightbox-caption {
+      color: white;
+      margin-top: 15px;
+      font-size: .95rem;
+    }
+
+    .lightbox-close,
+    .lightbox-nav,
+    .lightbox-zoom {
+      position: absolute;
+      border: none;
+      background: rgba(255,255,255,.12);
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      transition: .25s ease;
+    }
+
+    .lightbox-close:hover,
+    .lightbox-nav:hover,
+    .lightbox-zoom:hover {
+      background: var(--gallery-gold);
+      color: var(--gallery-dark);
+    }
+
+    .lightbox-close {
+      top: 20px;
+      right: 25px;
+      font-size: 1.8rem;
+    }
+
+    .lightbox-prev {
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .lightbox-next {
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .lightbox-tools {
+      position: absolute;
+      top: 22px;
+      left: 25px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .lightbox-counter {
+      color: white;
+      position: absolute;
+      bottom: 20px;
+      right: 25px;
+      font-size: .85rem;
+    }
+
+    @keyframes galleryFade {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 991px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .gallery-image-wrap {
+        height: 250px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .gallery-intro {
+        padding: 50px 15px 30px;
+      }
+
+      .gallery-main {
+        padding-top: 20px;
+      }
+
+      .gallery-toolbar {
+        align-items: stretch;
+      }
+
+      .gallery-search {
+        max-width: none;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .gallery-image-wrap {
+        height: 280px;
+      }
+
+      .gallery-lightbox {
+        padding: 65px 15px;
+      }
+
+      .lightbox-prev {
+        left: 8px;
+      }
+
+      .lightbox-next {
+        right: 8px;
+      }
+
+      .lightbox-tools {
+        left: 12px;
+      }
+
+      .lightbox-close {
+        right: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gallery-card,
+      .gallery-image-wrap img,
+      .gallery-overlay {
+        transition: none;
+        animation: none;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
+<!-- NAVIGATION -->
 <header>
   <div class="logo">
     <a href="index.html">
@@ -20,100 +500,741 @@
   <nav>
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
-     <a href="events.html">Events</a>
+    <a href="events.html">Events</a>
     <a href="gallery.html">Gallery</a>
     <a href="faq.html">FAQ</a>
     <a href="contact.html">Contact</a>
   </nav>
-</header><section id="gallery" class="gallery-section">
-  <h3>Gallery</h3>
+</header>
 
-  <div class="gallery-grid">
-    <figure class="gallery-item">
-      <img src="images/lovers (18).jpeg" alt="Self-Catering Units">
-      <figcaption></figcaption>
-    </figure>
 
-    <figure class="gallery-item">
-      <img src="images/lovers (17).jpeg" alt="Guesthouse Rooms">
-      <figcaption></figcaption>
-    </figure>
+<!-- GALLERY INTRO -->
+<section class="gallery-intro">
 
-    <figure class="gallery-item">
-      <img src="images/lovers (16).jpeg" alt="Outdoor Areas">
-      <figcaption></figcaption>
-    </figure>
+  <span class="gallery-eyebrow">A GLIMPSE OF MANTHATISI</span>
 
-    <figure class="gallery-item">
-      <img src="images/lovers (15).jpeg" alt="Event Setup">
-      <figcaption></figcaption>
-    </figure>
+  <h1>Our Gallery</h1>
 
-    <figure class="gallery-item">
-      <img src="images/lovers (14).jpeg" alt="Hospitality Spaces">
-      <figcaption></figcaption>
-    </figure>
+  <p>
+    Explore the spaces, experiences and special moments
+    that make Manthatisi memorable. Discover our
+    accommodation, hospitality and events through our
+    collection of photographs.
+  </p>
 
-    <figure class="gallery-item">
-      <img src="images/lovers (13).jpeg" alt="Lovers & Friends Event">
-      <figcaption>Lovers & Friends Event</figcaption>
-    </figure>
+</section>
+
+
+<!-- GALLERY -->
+<main class="gallery-main">
+  <div class="container">
+
+    <!-- FILTERS AND SEARCH -->
+    <div class="gallery-toolbar">
+
+      <div class="gallery-filters" id="galleryFilters">
+
+        <button class="gallery-filter active" data-filter="all">
+          All Photos
+        </button>
+
+        <button class="gallery-filter" data-filter="accommodation">
+          Accommodation
+        </button>
+
+        <button class="gallery-filter" data-filter="guesthouse">
+          Guesthouse
+        </button>
+
+        <button class="gallery-filter" data-filter="outdoor">
+          Outdoor
+        </button>
+
+        <button class="gallery-filter" data-filter="events">
+          Events
+        </button>
+
+      </div>
+
+      <div class="gallery-search">
+        <i class="bi bi-search"></i>
+
+        <input
+          type="search"
+          id="gallerySearch"
+          placeholder="Search gallery..."
+          aria-label="Search gallery photographs">
+      </div>
+
+    </div>
+
+
+    <!-- IMAGE GRID -->
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Images are generated by JavaScript -->
+    </div>
+
+
+    <!-- EMPTY STATE -->
+    <div class="gallery-empty" id="galleryEmpty" hidden>
+      <i class="bi bi-images"></i>
+      <h4>No photographs found</h4>
+      <p>Try another search or select a different category.</p>
+    </div>
+
+
+    <!-- PAGINATION -->
+    <nav class="gallery-pagination"
+         id="galleryPagination"
+         aria-label="Gallery pagination">
+    </nav>
+
+    <p class="gallery-count" id="galleryCount"></p>
+
+  </div>
+</main>
+
+
+<!-- BRAND STRIP -->
+<section class="about-brand-strip">
+  <div class="container">
+    <div class="row text-center g-3">
+
+      <div class="col-md-4">
+        <p><i class="bi bi-house-heart"></i> HOSPITALITY</p>
+      </div>
+
+      <div class="col-md-4">
+        <p><i class="bi bi-stars"></i> COMFORT</p>
+      </div>
+
+      <div class="col-md-4">
+        <p><i class="bi bi-calendar-heart"></i> EXPERIENCES</p>
+      </div>
+
+    </div>
   </div>
 </section>
 
 
-
+<!-- FOOTER -->
 <footer>
   <p>&copy; 2026 Manthatisi. All rights reserved.</p>
   <p>Self-Catering Units • Guesthouse • Events • Lesotho</p>
 
   <div class="social-links">
-    <a href="https://www.facebook.com/p/All-Things-Manthatisi" aria-label="Manthatisi on Facebook" target="_blank">
+
+    <a href="https://www.facebook.com/p/All-Things-Manthatisi"
+       aria-label="Manthatisi on Facebook"
+       target="_blank"
+       rel="noopener noreferrer">
       <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook">
     </a>
 
-    <a href="#" aria-label="Manthatisi on Instagram" target="_blank">
+    <a href="#" aria-label="Manthatisi on Instagram">
       <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram">
     </a>
 
-    <a href="#" aria-label="Manthatisi on Twitter" target="_blank">
-      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/x.svg" alt="X (Twitter)">
+    <a href="#" aria-label="Manthatisi on TikTok">
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/tiktok.svg" alt="TikTok">
     </a>
+
   </div>
 </footer>
 
+
+<!-- WHATSAPP -->
 <a
   href="https://wa.me/26658499983"
   class="whatsapp-float"
   target="_blank"
-  aria-label="Chat with Manthatisi on WhatsApp"
->
-  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
-</a>
-<!-- Image Modal -->
-<div id="imageModal" class="image-modal">
-  <span class="modal-close">&times;</span>
-  <img class="modal-content" id="modalImage">
-</div>
-<script>
-  const modal = document.getElementById("imageModal");
-  const modalImg = document.getElementById("modalImage");
-  const closeBtn = document.querySelector(".modal-close");
+  rel="noopener noreferrer"
+  aria-label="Chat with Manthatisi on WhatsApp">
 
-  document.querySelectorAll(".gallery img").forEach(img => {
-    img.addEventListener("click", () => {
-      modal.classList.add("show");
-      modalImg.src = img.src;
-    });
+  <img
+    src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+    alt="WhatsApp">
+
+</a>
+
+
+<!-- IMAGE LIGHTBOX -->
+<div class="gallery-lightbox"
+     id="galleryLightbox"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Photograph viewer">
+
+  <div class="lightbox-tools">
+
+    <button class="lightbox-zoom"
+            id="zoomOut"
+            aria-label="Zoom out"
+            title="Zoom out">
+      <i class="bi bi-zoom-out"></i>
+    </button>
+
+    <button class="lightbox-zoom"
+            id="zoomReset"
+            aria-label="Reset zoom"
+            title="Reset zoom">
+      <i class="bi bi-arrows-angle-contract"></i>
+    </button>
+
+    <button class="lightbox-zoom"
+            id="zoomIn"
+            aria-label="Zoom in"
+            title="Zoom in">
+      <i class="bi bi-zoom-in"></i>
+    </button>
+
+  </div>
+
+  <button class="lightbox-close"
+          id="lightboxClose"
+          aria-label="Close image viewer">
+    &times;
+  </button>
+
+  <button class="lightbox-nav lightbox-prev"
+          id="lightboxPrev"
+          aria-label="Previous photograph">
+    <i class="bi bi-chevron-left"></i>
+  </button>
+
+  <div class="lightbox-content">
+
+    <div class="lightbox-image-container">
+      <img src=""
+           alt=""
+           class="lightbox-image"
+           id="lightboxImage">
+    </div>
+
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+
+  </div>
+
+  <button class="lightbox-nav lightbox-next"
+          id="lightboxNext"
+          aria-label="Next photograph">
+    <i class="bi bi-chevron-right"></i>
+  </button>
+
+  <span class="lightbox-counter" id="lightboxCounter"></span>
+
+</div>
+
+
+<!-- BOOTSTRAP -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+/* =========================================
+   1. GALLERY IMAGE COLLECTION
+========================================= */
+
+const galleryImages = [
+
+  {
+    src: "images/lovers (18).jpeg",
+    title: "Self-Catering Units",
+    description: "Discover our accommodation spaces.",
+    category: "accommodation"
+  },
+
+  {
+    src: "images/lovers (17).jpeg",
+    title: "Guesthouse Experience",
+    description: "A glimpse into our guesthouse.",
+    category: "guesthouse"
+  },
+
+  {
+    src: "images/lovers (16).jpeg",
+    title: "Outdoor Spaces",
+    description: "Explore our surroundings.",
+    category: "outdoor"
+  },
+
+  {
+    src: "images/lovers (15).jpeg",
+    title: "Event Setup",
+    description: "Spaces and preparations for special occasions.",
+    category: "events"
+  },
+
+  {
+    src: "images/lovers (14).jpeg",
+    title: "Hospitality Spaces",
+    description: "Discover more of Manthatisi.",
+    category: "guesthouse"
+  },
+
+  {
+    src: "images/lovers (13).jpeg",
+    title: "Lovers & Friends",
+    description: "Memorable moments from our events.",
+    category: "events"
+  }
+
+];
+
+
+/* =========================================
+   2. GALLERY SETTINGS AND STATE
+========================================= */
+
+const pageSize = 4;
+
+let currentPage = 1;
+let currentFilter = "all";
+let currentSearch = "";
+let currentLightboxIndex = 0;
+let currentZoom = 1;
+
+const galleryGrid = document.getElementById("galleryGrid");
+const galleryPagination = document.getElementById("galleryPagination");
+const galleryEmpty = document.getElementById("galleryEmpty");
+const galleryCount = document.getElementById("galleryCount");
+const gallerySearch = document.getElementById("gallerySearch");
+
+const lightbox = document.getElementById("galleryLightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxCaption = document.getElementById("lightboxCaption");
+const lightboxCounter = document.getElementById("lightboxCounter");
+
+
+/* =========================================
+   3. FILTER AND SEARCH
+========================================= */
+
+function getFilteredImages() {
+
+  return galleryImages.filter(image => {
+
+    const matchesCategory =
+      currentFilter === "all" ||
+      image.category === currentFilter;
+
+    const searchText = (
+      image.title + " " +
+      image.description + " " +
+      image.category
+    ).toLowerCase();
+
+    const matchesSearch =
+      searchText.includes(currentSearch.toLowerCase());
+
+    return matchesCategory && matchesSearch;
+
   });
 
-  closeBtn.onclick = () => modal.classList.remove("show");
+}
 
-  modal.onclick = (e) => {
-    if (e.target !== modalImg) {
-      modal.classList.remove("show");
+
+/* =========================================
+   4. DISPLAY GALLERY
+========================================= */
+
+function renderGallery() {
+
+  const filteredImages = getFilteredImages();
+
+  const totalPages = Math.ceil(filteredImages.length / pageSize);
+
+  if (currentPage > totalPages && totalPages > 0) {
+    currentPage = totalPages;
+  }
+
+  const startIndex = (currentPage - 1) * pageSize;
+
+  const visibleImages = filteredImages.slice(
+    startIndex,
+    startIndex + pageSize
+  );
+
+  galleryGrid.innerHTML = "";
+
+  galleryEmpty.hidden = filteredImages.length !== 0;
+
+  galleryGrid.style.display =
+    filteredImages.length === 0 ? "none" : "grid";
+
+
+  visibleImages.forEach(image => {
+
+    const originalIndex = galleryImages.indexOf(image);
+
+    const card = document.createElement("article");
+
+    card.className = "gallery-card";
+
+    card.innerHTML = `
+      <div class="gallery-image-wrap">
+
+        <img
+          src="${image.src}"
+          alt="${image.title}"
+          loading="lazy">
+
+        <div class="gallery-overlay">
+          <span>
+            <i class="bi bi-zoom-in"></i>
+          </span>
+        </div>
+
+      </div>
+
+      <div class="gallery-card-info">
+
+        <span class="gallery-category">
+          ${image.category}
+        </span>
+
+        <h3>${image.title}</h3>
+
+        <p>${image.description}</p>
+
+      </div>
+    `;
+
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", "View " + image.title);
+
+    card.addEventListener("click", () => {
+      openLightbox(originalIndex);
+    });
+
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLightbox(originalIndex);
+      }
+    });
+
+    galleryGrid.appendChild(card);
+
+  });
+
+
+  renderPagination(totalPages);
+
+  galleryCount.textContent = filteredImages.length
+    ? `Showing ${startIndex + 1}–${Math.min(startIndex + pageSize, filteredImages.length)} of ${filteredImages.length} photographs`
+    : "No photographs to display";
+
+}
+
+
+/* =========================================
+   5. PAGINATION
+========================================= */
+
+function renderPagination(totalPages) {
+
+  galleryPagination.innerHTML = "";
+
+  if (totalPages <= 1) {
+    return;
+  }
+
+  const previous = document.createElement("button");
+
+  previous.className = "gallery-page-btn";
+  previous.innerHTML = '<i class="bi bi-chevron-left"></i>';
+  previous.disabled = currentPage === 1;
+  previous.setAttribute("aria-label", "Previous page");
+
+  previous.onclick = () => {
+    if (currentPage > 1) {
+      currentPage--;
+      renderGallery();
+      scrollToGallery();
     }
   };
+
+  galleryPagination.appendChild(previous);
+
+
+  for (let page = 1; page <= totalPages; page++) {
+
+    const button = document.createElement("button");
+
+    button.className = "gallery-page-btn";
+
+    if (page === currentPage) {
+      button.classList.add("active");
+      button.setAttribute("aria-current", "page");
+    }
+
+    button.textContent = page;
+
+    button.onclick = () => {
+      currentPage = page;
+      renderGallery();
+      scrollToGallery();
+    };
+
+    galleryPagination.appendChild(button);
+
+  }
+
+
+  const next = document.createElement("button");
+
+  next.className = "gallery-page-btn";
+  next.innerHTML = '<i class="bi bi-chevron-right"></i>';
+  next.disabled = currentPage === totalPages;
+  next.setAttribute("aria-label", "Next page");
+
+  next.onclick = () => {
+    if (currentPage < totalPages) {
+      currentPage++;
+      renderGallery();
+      scrollToGallery();
+    }
+  };
+
+  galleryPagination.appendChild(next);
+
+}
+
+
+function scrollToGallery() {
+  document.querySelector(".gallery-main").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+
+/* =========================================
+   6. CATEGORY FILTER BUTTONS
+========================================= */
+
+document.querySelectorAll(".gallery-filter").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    document.querySelectorAll(".gallery-filter").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    currentFilter = button.dataset.filter;
+    currentPage = 1;
+
+    renderGallery();
+
+  });
+
+});
+
+
+/* =========================================
+   7. SEARCH
+========================================= */
+
+gallerySearch.addEventListener("input", event => {
+
+  currentSearch = event.target.value.trim();
+  currentPage = 1;
+
+  renderGallery();
+
+});
+
+
+/* =========================================
+   8. OPEN LIGHTBOX
+========================================= */
+
+function openLightbox(index) {
+
+  currentLightboxIndex = index;
+  currentZoom = 1;
+
+  updateLightbox();
+
+  lightbox.classList.add("show");
+  document.body.style.overflow = "hidden";
+
+  document.getElementById("lightboxClose").focus();
+
+}
+
+
+function updateLightbox() {
+
+  const image = galleryImages[currentLightboxIndex];
+
+  lightboxImage.src = image.src;
+  lightboxImage.alt = image.title;
+
+  lightboxCaption.textContent =
+    image.title + " — " + image.description;
+
+  lightboxCounter.textContent =
+    `${currentLightboxIndex + 1} / ${galleryImages.length}`;
+
+  updateZoom();
+
+}
+
+
+/* =========================================
+   9. CLOSE LIGHTBOX
+========================================= */
+
+function closeLightbox() {
+
+  lightbox.classList.remove("show");
+
+  document.body.style.overflow = "";
+
+  currentZoom = 1;
+
+}
+
+document.getElementById("lightboxClose").onclick = closeLightbox;
+
+lightbox.addEventListener("click", event => {
+
+  if (event.target === lightbox) {
+    closeLightbox();
+  }
+
+});
+
+
+/* =========================================
+   10. NEXT AND PREVIOUS IMAGES
+========================================= */
+
+function nextImage() {
+
+  currentLightboxIndex =
+    (currentLightboxIndex + 1) % galleryImages.length;
+
+  currentZoom = 1;
+
+  updateLightbox();
+
+}
+
+
+function previousImage() {
+
+  currentLightboxIndex =
+    (currentLightboxIndex - 1 + galleryImages.length) %
+    galleryImages.length;
+
+  currentZoom = 1;
+
+  updateLightbox();
+
+}
+
+
+document.getElementById("lightboxNext").onclick = nextImage;
+document.getElementById("lightboxPrev").onclick = previousImage;
+
+
+/* =========================================
+   11. IMAGE ZOOM
+========================================= */
+
+function updateZoom() {
+
+  lightboxImage.style.transform = `scale(${currentZoom})`;
+
+  lightboxImage.style.cursor =
+    currentZoom > 1 ? "zoom-out" : "zoom-in";
+
+}
+
+
+document.getElementById("zoomIn").onclick = () => {
+
+  currentZoom = Math.min(currentZoom + 0.25, 3);
+
+  updateZoom();
+
+};
+
+
+document.getElementById("zoomOut").onclick = () => {
+
+  currentZoom = Math.max(currentZoom - 0.25, 1);
+
+  updateZoom();
+
+};
+
+
+document.getElementById("zoomReset").onclick = () => {
+
+  currentZoom = 1;
+
+  updateZoom();
+
+};
+
+
+lightboxImage.addEventListener("click", () => {
+
+  currentZoom = currentZoom === 1 ? 2 : 1;
+
+  updateZoom();
+
+});
+
+
+/* =========================================
+   12. KEYBOARD CONTROLS
+========================================= */
+
+document.addEventListener("keydown", event => {
+
+  if (!lightbox.classList.contains("show")) {
+    return;
+  }
+
+  if (event.key === "Escape") {
+    closeLightbox();
+  }
+
+  if (event.key === "ArrowRight") {
+    nextImage();
+  }
+
+  if (event.key === "ArrowLeft") {
+    previousImage();
+  }
+
+  if (event.key === "+") {
+    currentZoom = Math.min(currentZoom + 0.25, 3);
+    updateZoom();
+  }
+
+  if (event.key === "-") {
+    currentZoom = Math.max(currentZoom - 0.25, 1);
+    updateZoom();
+  }
+
+});
+
+
+/* =========================================
+   13. INITIALISE GALLERY
+========================================= */
+
+renderGallery();
+
 </script>
 
 </body>
